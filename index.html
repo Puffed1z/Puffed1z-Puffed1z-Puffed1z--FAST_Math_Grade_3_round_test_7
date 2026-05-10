@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FL BEST Math Tests — Grade 3</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f4f4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 20px 48px;
+  }
+  .topbar {
+    background: #003865; color: white;
+    width: 100%; position: fixed; top: 0; left: 0;
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 24px; height: 48px;
+    font-size: 14px; font-weight: bold; letter-spacing: 0.3px; z-index: 100;
+  }
+  .fl-flag {
+    width: 30px; height: 20px; background: white;
+    border-radius: 2px; overflow: hidden; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .container { margin-top: 72px; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 20px; }
+  .header { text-align: center; margin-bottom: 8px; }
+  .header h1 { font-size: 22px; font-weight: bold; color: #003865; margin-bottom: 6px; }
+  .header p  { font-size: 14px; color: #767676; }
+
+  .how-to {
+    background: #fff8e1; border: 1px solid #f0c040;
+    border-radius: 4px; padding: 13px 16px;
+    font-size: 13px; color: #5a3a00; line-height: 1.7;
+  }
+  .how-to strong { color: #003865; }
+  .how-to ol { margin: 6px 0 0 18px; }
+  .how-to li { margin-bottom: 2px; }
+
+  .info-banner {
+    background: #fff; border: 1px solid #c0c0c0;
+    border-radius: 4px; padding: 14px 18px;
+    font-size: 13.5px; line-height: 1.6; color: #333;
+  }
+  .info-banner strong { color: #003865; }
+  .info-banner ul { margin: 8px 0 0 18px; }
+  .info-banner li { margin-bottom: 3px; }
+
+  .seg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg-card { border-radius: 5px; padding: 10px 13px; font-size: 12.5px; line-height: 1.5; border: 1.5px solid; }
+  .seg-card .seg-title { font-weight: bold; font-size: 13px; margin-bottom: 3px; }
+  .seg-card .seg-pct   { font-size: 11px; opacity: .75; margin-bottom: 5px; }
+  .seg-card .seg-tags  { display: flex; flex-wrap: wrap; gap: 4px; }
+  .stag { font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 3px; border: 1px solid; }
+  .s1 { color:#1a4fa0; border-color:#1a4fa0; background:#e6f0ff; }
+  .s2 { color:#5a3a00; border-color:#c4861a; background:#fff3e0; }
+  .s3 { color:#9d174d; border-color:#f0abcf; background:#fdf0f7; }
+  .s4 { color:#1a6a40; border-color:#6ee7b7; background:#e6fff4; }
+
+  .card {
+    background: white; border: 1px solid #c0c0c0; border-radius: 4px;
+    overflow: hidden; text-decoration: none; color: inherit;
+    display: block; transition: box-shadow 0.15s;
+  }
+  .card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.13); }
+  .card-header {
+    background: #003865; padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .card-title { font-size: 17px; font-weight: bold; color: white; }
+  .card-badge { font-size: 11px; padding: 3px 11px; border-radius: 99px; font-weight: bold; white-space: nowrap; background: #ffd700; color: #333; }
+  .card-body { padding: 16px 20px; }
+  .card-desc { font-size: 14px; color: #1a1a1a; margin-bottom: 14px; line-height: 1.55; }
+
+  .itype-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+  .itype-pill {
+    font-size: 11.5px; padding: 5px 9px; border-radius: 5px;
+    background: #f0f4ff; border: 1px solid #b0c8f0;
+    color: #1a4fa0; font-weight: bold;
+    display: flex; align-items: center; gap: 5px; line-height: 1.3;
+  }
+  .itype-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #1a4fa0; flex-shrink: 0; }
+
+  .card-footer { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #767676; gap: 8px; }
+  .card-btn {
+    background: #003865; color: white; border: none; border-radius: 3px;
+    padding: 10px 22px; font-size: 14px; font-weight: bold;
+    cursor: pointer; font-family: Arial, Helvetica, sans-serif;
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0; transition: background .13s;
+  }
+  .card-btn:hover { background: #00274d; }
+
+  .features { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .feat-tag { font-size: 11px; font-weight: bold; padding: 3px 9px; border-radius: 99px; background: #f0f0f0; color: #444; border: 1px solid #ccc; }
+
+  .footer-note { text-align: center; font-size: 12px; color: #767676; margin-top: 4px; }
+  @media(max-width:480px){
+    .seg-grid{ grid-template-columns:1fr; }
+    .itype-grid{ grid-template-columns:1fr; }
+    .card-btn{ padding:10px 16px; font-size:13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="fl-flag">
+    <svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" width="30" height="20">
+      <rect width="30" height="20" fill="white"/>
+      <line x1="0" y1="0" x2="30" y2="20" stroke="#c60c30" stroke-width="2.5"/>
+      <line x1="30" y1="0" x2="0" y2="20" stroke="#c60c30" stroke-width="2.5"/>
+      <circle cx="15" cy="10" r="6" fill="#003865"/>
+      <text x="15" y="13.5" text-anchor="middle" font-size="6" fill="white" font-family="Arial" font-weight="bold">FL</text>
+    </svg>
+  </div>
+  Florida Statewide Assessments · FAST Mathematics · Grade 3
+</div>
+
+<div class="container">
+
+  <div class="header">
+    <h1>Grade 3 FAST Math</h1>
+    <p>Complete Blueprint Practice · All 34 Benchmarks · All 8 Item Types</p>
+  </div>
+
+  <div class="how-to">
+    <strong>&#x26A0;&#xFE0F; Important — How to open these files</strong>
+    <ol>
+      <li>Download and <strong>unzip</strong> the file to a folder on your computer.</li>
+      <li>Make sure <strong>index.html</strong> and <strong>fast_g3_complete_blueprint.html</strong> are in the <strong>same folder</strong>.</li>
+      <li>Open <strong>index.html</strong> in Chrome, Edge, Safari, or Firefox.</li>
+      <li>Click <strong>Start Test</strong> below — it will open the test from the same folder.</li>
+    </ol>
+  </div>
+
+  <div class="info-banner">
+    <strong>About this test</strong><br>
+    Built from the official FLDOE FAST Mathematics Test Design Summary &amp; Blueprint (updated February 2025). Covers every Grade 3 benchmark tested on FAST with 3–4 questions per benchmark.
+    <ul>
+      <li><strong>91 questions</strong> across all 34 benchmarks</li>
+      <li>Real FAST has <strong>35–40 items</strong> · 23–29% per reporting category</li>
+      <li>No calculator (Grade 3 is calculator-free on FAST)</li>
+      <li>Teacher access available via the toolbar inside the test</li>
+    </ul>
+  </div>
+
+  <div class="seg-grid">
+    <div class="seg-card" style="color:#1a4fa0;border-color:#1a4fa0;background:#e6f0ff">
+      <div class="seg-title">Additive Reasoning</div>
+      <div class="seg-pct">23–29% of FAST · Q1–24</div>
+      <div class="seg-tags">
+        <span class="stag s1">NSO.1.1</span><span class="stag s1">NSO.1.2</span>
+        <span class="stag s1">NSO.1.3</span><span class="stag s1">NSO.1.4</span>
+        <span class="stag s1">NSO.2.1</span><span class="stag s1">AR.1.2</span>
+        <span class="stag s1">AR.3.1</span><span class="stag s1">AR.3.3</span>
+      </div>
+    </div>
+    <div class="seg-card" style="color:#5a3a00;border-color:#c4861a;background:#fff3e0">
+      <div class="seg-title">Multiplicative Reasoning</div>
+      <div class="seg-pct">23–29% of FAST · Q25–48</div>
+      <div class="seg-tags">
+        <span class="stag s2">NSO.2.2</span><span class="stag s2">NSO.2.3</span>
+        <span class="stag s2">NSO.2.4</span><span class="stag s2">AR.1.1</span>
+        <span class="stag s2">AR.2.1</span><span class="stag s2">AR.2.2</span>
+        <span class="stag s2">AR.2.3</span><span class="stag s2">AR.3.2</span>
+        <span class="stag s2">GR.2.1</span><span class="stag s2">GR.2.2</span>
+      </div>
+    </div>
+    <div class="seg-card" style="color:#9d174d;border-color:#f0abcf;background:#fdf0f7">
+      <div class="seg-title">Fractional Reasoning</div>
+      <div class="seg-pct">23–29% of FAST · Q49–60</div>
+      <div class="seg-tags">
+        <span class="stag s3">FR.1.1</span><span class="stag s3">FR.1.2</span>
+        <span class="stag s3">FR.1.3</span><span class="stag s3">FR.2.1</span>
+        <span class="stag s3">FR.2.2</span>
+      </div>
+    </div>
+    <div class="seg-card" style="color:#1a6a40;border-color:#6ee7b7;background:#e6fff4">
+      <div class="seg-title">Geometry · Measurement · Data</div>
+      <div class="seg-pct">23–29% of FAST · Q61–91</div>
+      <div class="seg-tags">
+        <span class="stag s4">GR.1.1</span><span class="stag s4">GR.1.2</span>
+        <span class="stag s4">GR.1.3</span><span class="stag s4">GR.2.3</span>
+        <span class="stag s4">GR.2.4</span><span class="stag s4">M.1.1</span>
+        <span class="stag s4">M.1.2</span><span class="stag s4">M.2.1</span>
+        <span class="stag s4">M.2.2 ⏱</span><span class="stag s4">DP.1.1</span>
+        <span class="stag s4">DP.1.2</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="card" href="fast_g3_complete_blueprint.html">
+    <div class="card-header">
+      <span class="card-title">Complete Blueprint Practice Test</span>
+      <span class="card-badge">Full Coverage</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">91 questions covering every benchmark on the FAST Grade 3 Math test, using all 8 official FAST item types — just like the real assessment.</p>
+      <div class="itype-grid">
+        <div class="itype-pill"><span class="dot"></span>Multiple Choice</div>
+        <div class="itype-pill"><span class="dot"></span>Multiselect (Select ALL)</div>
+        <div class="itype-pill"><span class="dot"></span>Equation Editor</div>
+        <div class="itype-pill"><span class="dot"></span>Editing Task Choice</div>
+        <div class="itype-pill"><span class="dot"></span>Selectable Hot Text</div>
+        <div class="itype-pill"><span class="dot"></span>Matching Item</div>
+        <div class="itype-pill"><span class="dot"></span>Fraction Model</div>
+        <div class="itype-pill"><span class="dot"></span>Graphing &amp; Number Line</div>
+      </div>
+      <div class="card-footer">
+        <span>91 questions &nbsp;·&nbsp; 4 segments &nbsp;·&nbsp; All 34 benchmarks</span>
+        <button class="card-btn">Start Test <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <div class="features">
+        <span class="feat-tag">🔒 Teacher Access</span>
+        <span class="feat-tag">📊 Per-segment scores</span>
+        <span class="feat-tag">📋 Attempt log</span>
+        <span class="feat-tag">📝 Notes</span>
+        <span class="feat-tag">💾 Save button</span>
+        <span class="feat-tag">📖 Line Reader</span>
+        <span class="feat-tag">✅ Locked submit</span>
+        <span class="feat-tag">💡 Answer explanations</span>
+      </div>
+    </div>
+  </a>
+
+  <p class="footer-note">FL B.E.S.T. Standards · FAST Mathematics Blueprint · GR03 · FY26</p>
+</div>
+
+</body>
+</html>
